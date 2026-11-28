@@ -1,0 +1,12 @@
+{
+  "name": "紫荆玲珑小说",
+  "short_name": "玲珑小说",
+  "description": "个人小说书架与版权友好阅读器",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f6f2",
+  "theme_color": "#f8f6f2",
+  "icons": [{"src":"assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

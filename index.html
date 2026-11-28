@@ -1,171 +1,34 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-
 <head>
-
-<meta charset="UTF-8">
-
-<meta name="viewport"
-content="width=device-width,initial-scale=1">
-
-<title>
-🌸 紫荆玲珑 Ultimate
-</title>
-
-
-<link rel="stylesheet" href="style.css">
-
-
-<link rel="manifest"
-href="manifest.json">
-
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f8f6f2"><meta name="description" content="紫荆玲珑小说：手机优先的个人小说书架，支持本地导入、离线阅读与版权友好的书目发现。">
+  <title>紫荆玲珑小说</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles/app.css">
 </head>
-
-
 <body>
-
-
-<div class="bg"></div>
-
-
-
-<header>
-
-<h1>
-🌸 紫荆玲珑
-</h1>
-
-
-<p>
-Ultimate AI Reader
-</p>
-
-</header>
-
-
-
-
-<section class="glass">
-
-
-<h2>
-📚 我的书库
-</h2>
-
-
-<button id="import">
-
-＋ 导入文件
-
-</button>
-
-
-<input 
-hidden
-id="file"
-type="file"
-accept="
-.pdf,
-.epub,
-.docx,
-.txt,
-.md
-">
-
-
-<div id="books">
-
-暂无书籍
-
-</div>
-
-
-</section>
-
-
-
-
-
-<section class="glass reader">
-
-
-<div class="reader-head">
-
-阅读模式
-
-<button id="dark">
-🌙
-</button>
-
-
-</div>
-
-
-
-<div id="content">
-
-欢迎使用紫荆玲珑
-
-</div>
-
-
-</section>
-
-
-
-
-
-<section class="glass ai">
-
-
-<h2>
-🤖 玲珑AI
-</h2>
-
-
-<textarea
-id="question"
-placeholder="询问你的文档">
-</textarea>
-
-
-<button>
-分析
-</button>
-
-
-
-</section>
-
-
-
-
-<footer>
-
-
-🏠 首页
-
-&nbsp;
-
-📚 书架
-
-&nbsp;
-
-✒ 笔记
-
-&nbsp;
-
-🤖 AI
-
-
-</footer>
-
-
-
-<script src="app.js"></script>
-
-
-</body>
-
-
-</html>
+  <div class="app-shell">
+    <header class="topbar"><a class="brand" href="#home" aria-label="紫荆玲珑小说首页"><span class="brand-mark">紫</span><span><b>紫荆玲珑</b><small>小说 · 阅读与收藏</small></span></a><button class="icon-button" id="themeToggle" aria-label="切换夜间模式" title="切换主题">☾</button></header>
+    <main id="mainContent">
+      <section class="page active" id="page-home" data-page="home">
+        <div class="welcome"><div><p class="eyebrow">LINGLONG · YOUR LIBRARY</p><h1>把喜欢的故事，<br><em>好好收藏。</em></h1><p class="subtle">个人书架、轻量发现，阅读进度保存在本机。</p></div><div class="flower" aria-hidden="true">✿</div></div>
+        <div class="search-card"><form id="searchForm"><label class="sr-only" for="globalSearch">搜索小说书名或作者</label><span class="search-icon">⌕</span><input id="globalSearch" type="search" placeholder="搜书名、作者，发现可借阅书目" autocomplete="off"><button class="search-submit" type="submit">搜索</button></form><div class="search-foot"><span>书目发现不提供盗版正文</span><button class="text-button" data-action="open-url-import">从有权访问的网址导入</button></div></div>
+        <section class="section-block"><div class="section-title"><div><p class="eyebrow">DISCOVER</p><h2>按地区探索</h2></div><button class="text-button" data-nav="discover">更多 <span>›</span></button></div><div class="region-grid"><button class="region-card selected" data-region="all"><span>✦</span><b>全部</b><small>书目发现</small></button><button class="region-card" data-region="CN"><span>山</span><b>中国</b><small>中文书目</small></button><button class="region-card" data-region="JP"><span>桜</span><b>日本</b><small>日文书目</small></button><button class="region-card" data-region="KR"><span>달</span><b>韩国</b><small>韩文书目</small></button><button class="region-card" data-region="EU"><span>✧</span><b>欧美</b><small>世界文学</small></button></div></section>
+        <section class="section-block"><div class="section-title"><div><p class="eyebrow">ON YOUR DEVICE</p><h2>最近阅读</h2></div><button class="text-button" data-nav="shelf">我的书架 <span>›</span></button></div><div id="recentBooks" class="book-row"></div><div class="empty-card" id="recentEmpty"><span class="empty-icon">▤</span><b>书架还空着</b><p>导入你拥有或获准阅读的 TXT、EPUB、PDF。</p><button class="primary-button" data-action="choose-files">导入第一本</button></div></section>
+        <section class="notice-card"><span>♡</span><p><b>尊重创作与版权</b><br>只导入你拥有或已获授权的作品。在线搜索仅发现书目，不抓取或分发未授权正文。</p></section>
+      </section>
+      <section class="page" id="page-shelf" data-page="shelf"><div class="page-heading"><p class="eyebrow">MY COLLECTION</p><h1>我的书架</h1><p class="subtle">保存在此设备的个人藏书</p></div><div class="shelf-toolbar"><div class="segmented"><button class="active" data-shelf-filter="all">全部</button><button data-shelf-filter="reading">在读</button><button data-shelf-filter="favorites">收藏</button></div><button class="outline-button" data-action="choose-files">＋ 导入</button></div><div class="shelf-categories" id="shelfCategories"></div><div class="book-grid" id="shelfBooks"></div><div class="empty-card hidden" id="shelfEmpty"><span class="empty-icon">▤</span><b>这里还没有书</b><p>导入本地文件，开始建立自己的书架。</p><button class="primary-button" data-action="choose-files">选择文件</button></div></section>
+      <section class="page" id="page-discover" data-page="discover"><div class="page-heading"><p class="eyebrow">OPEN CATALOG</p><h1>发现书目</h1><p class="subtle">搜索公开目录中的书籍信息，不含未经授权的全文。</p></div><form class="discover-search" id="discoverForm"><span>⌕</span><input id="discoverQuery" type="search" placeholder="输入书名或作者"><button class="primary-button" type="submit">搜索</button></form><div class="chip-row" id="regionChips"><button class="chip active" data-region="all">全部</button><button class="chip" data-region="CN">中国</button><button class="chip" data-region="JP">日本</button><button class="chip" data-region="KR">韩国</button><button class="chip" data-region="EU">欧美</button></div><p class="results-caption" id="resultsCaption">搜索 Open Library 公开书目</p><div class="discover-list" id="discoverResults"></div><div class="empty-card" id="discoverEmpty"><span class="empty-icon">⌕</span><b>输入关键词开始发现</b><p>地区筛选是近似语言/地区线索，并非权威国别分类。</p></div><div class="source-note">书目来源：Open Library Search API。元数据不代表作品可免费阅读；请通过图书馆、出版社或作者授权渠道获取正文。</div></section>
+      <section class="page" id="page-import" data-page="import"><div class="page-heading"><p class="eyebrow">ADD TO LIBRARY</p><h1>导入小说</h1><p class="subtle">仅处理你拥有或获准访问的文件与网页。</p></div><button class="dropzone" id="dropzone"><span class="upload-icon">↑</span><b>选择小说文件</b><span>支持 TXT · EPUB · PDF，可一次多选</span><small>文件只存储在本设备的浏览器中</small></button><button class="url-import-card" data-action="open-url-import"><span>↗</span><span><b>从网址导入</b><small>仅适用于你有权访问且允许读取的网页</small></span><span class="chevron">›</span></button><div class="import-help"><h3>关于格式</h3><p>TXT：本地解析并离线阅读。EPUB：通过 EPUB.js 阅读。PDF：使用浏览器内置阅读器。大型文件会占用此设备存储空间。</p><p>网页导入受网站 CORS 与访问权限限制；无法绕过登录、付费墙、DRM 或访问控制。</p></div><div class="import-status" id="importStatus" aria-live="polite"></div></section>
+      <section class="page" id="page-profile" data-page="profile"><div class="profile-hero"><div class="avatar">紫</div><div><p class="eyebrow">LOCAL FIRST</p><h1>阅读设置</h1><p class="subtle">书籍与进度保存在此浏览器</p></div></div><div class="settings-list"><button class="setting-row" data-action="toggle-theme"><span class="setting-icon">◐</span><span><b>阅读主题</b><small id="themeDescription">浅色模式</small></span><span class="chevron">›</span></button><button class="setting-row" data-action="export-library"><span class="setting-icon">⇧</span><span><b>导出书架备份</b><small>下载元数据备份；不包含原书文件</small></span><span class="chevron">›</span></button><button class="setting-row" data-action="clear-history"><span class="setting-icon">◷</span><span><b>清除阅读进度</b><small>保留书籍文件与书签</small></span><span class="chevron">›</span></button><button class="setting-row" data-action="show-admin"><span class="setting-icon">⚙</span><span><b>管理员后台</b><small>连接你自己的 Supabase 项目后启用</small></span><span class="chevron">›</span></button></div><div class="about-card"><b>紫荆玲珑小说</b><p>纯静态网页 · IndexedDB · 版权友好</p><small>仅供个人阅读管理，不托管或分发小说正文。</small></div></section>
+      <section class="page reader-page" id="page-reader" data-page="reader"><div class="reader-toolbar"><button class="icon-button" data-action="reader-back" aria-label="返回">‹</button><div class="reader-title" id="readerTitle">正在阅读</div><button class="icon-button" id="bookmarkButton" aria-label="添加书签">♡</button><button class="icon-button" data-action="reader-settings" aria-label="阅读设置">Aa</button></div><div class="reader-progress"><div id="readerProgressBar"></div></div><div id="readerContent" class="reader-content"></div><div id="epubViewer" class="epub-viewer hidden"></div><div id="pdfViewer" class="pdf-viewer hidden"></div><div class="reader-bottom"><button id="prevChapter" aria-label="上一页">‹</button><span id="readerLocation">0%</span><button id="nextChapter" aria-label="下一页">›</button></div></section>
+    </main>
+    <nav class="bottom-nav" aria-label="主导航"><button class="nav-item active" data-nav="home"><span>⌂</span><small>首页</small></button><button class="nav-item" data-nav="shelf"><span>▤</span><small>书架</small></button><button class="nav-item nav-discover" data-nav="discover"><span>⌕</span><small>发现</small></button><button class="nav-item" data-nav="import"><span class="nav-plus">＋</span><small>导入</small></button><button class="nav-item" data-nav="profile"><span>◉</span><small>我的</small></button></nav>
+  </div>
+  <input class="sr-only" id="fileInput" type="file" accept=".txt,.epub,.pdf,text/plain,application/epub+zip,application/pdf" multiple>
+  <dialog id="urlDialog" class="modal"><form method="dialog"><div class="modal-head"><div><p class="eyebrow">AUTHORIZED ACCESS ONLY</p><h2>从网址导入</h2></div><button class="icon-button" aria-label="关闭">×</button></div><p class="subtle">只导入你有权访问、且网站允许读取的公开内容。不会尝试绕过登录、付费墙、DRM 或反爬限制。</p><label class="field-label" for="urlInput">小说网页地址</label><input id="urlInput" class="text-field" type="url" placeholder="https://example.com/story" inputmode="url"><p class="field-hint">网页须允许跨域读取（CORS）；导入后请确认你拥有保存和阅读权限。</p><button class="primary-button full-button" id="urlImportSubmit" value="default">尝试读取并导入</button><p class="form-error" id="urlError" role="status"></p></form></dialog>
+  <dialog id="readerSettings" class="modal"><form method="dialog"><div class="modal-head"><div><p class="eyebrow">READING STYLE</p><h2>阅读设置</h2></div><button class="icon-button" aria-label="关闭">×</button></div><label class="setting-control">字体大小 <input id="fontSize" type="range" min="15" max="30" value="19"><span id="fontSizeValue">19 px</span></label><label class="setting-control">背景 <select id="readerBg"><option value="paper">纸白</option><option value="warm">暖黄</option><option value="green">护眼绿</option><option value="dark">夜读</option></select></label><button class="primary-button full-button" value="default">完成</button></form></dialog>
+  <dialog id="adminDialog" class="modal admin-modal"><div><div class="modal-head"><div><p class="eyebrow">OPTIONAL CLOUD ADMIN</p><h2>Supabase 管理后台</h2></div><button class="icon-button" data-close-dialog="adminDialog" aria-label="关闭">×</button></div><p class="subtle">静态前端只使用公开 anon key，并通过 Supabase Auth 登录；请先运行 supabase/schema.sql，再由项目所有者手动将你的 Auth UID 加入管理员表。绝不要把 service_role key 放入网页。</p><label class="field-label" for="supabaseUrl">Project URL</label><input id="supabaseUrl" class="text-field" type="url" placeholder="https://your-project.supabase.co"><label class="field-label" for="supabaseKey">公开 anon key</label><input id="supabaseKey" class="text-field" type="password" autocomplete="off" placeholder="Supabase anon key"><button class="primary-button full-button" id="saveSupabase" type="button">保存项目配置</button><div id="adminLogin"><label class="field-label" for="adminEmail">管理员邮箱</label><input id="adminEmail" class="text-field" type="email" autocomplete="username" placeholder="admin@example.com"><label class="field-label" for="adminPassword">密码</label><input id="adminPassword" class="text-field" type="password" autocomplete="current-password" placeholder="Supabase Auth 密码"><button class="outline-button full-button" id="adminSignIn" type="button">安全登录</button></div><div id="adminPanel" class="hidden"><div class="admin-panel-head"><p id="adminWelcome" class="field-hint"></p><button class="text-button" id="adminSignOut" type="button">退出</button></div><h3>云端书目</h3><div id="adminCatalogList" class="admin-catalog-list"></div><h3>新增书目</h3><label class="field-label" for="adminBookTitle">书名</label><input id="adminBookTitle" class="text-field" placeholder="书名"><label class="field-label" for="adminBookAuthor">作者</label><input id="adminBookAuthor" class="text-field" placeholder="作者"><label class="field-label" for="adminBookRegion">地区</label><select id="adminBookRegion" class="text-field"><option value="CN">中国</option><option value="JP">日本</option><option value="KR">韩国</option><option value="EU">欧美</option></select><label class="field-label" for="adminBookGenre">分类</label><input id="adminBookGenre" class="text-field" placeholder="文学、悬疑、奇幻…"><label class="field-label" for="adminBookDescription">简介（可选）</label><textarea id="adminBookDescription" class="text-field" rows="3"></textarea><label class="admin-check"><input type="checkbox" id="adminRightsCheck"> 我确认已获准发布此书目元数据，未上传或提供未经授权的小说全文。</label><button class="primary-button full-button" id="adminAddBook" type="button">发布书目资料</button></div><p id="adminStatus" class="field-hint" aria-live="polite"></p><button class="text-button" id="adminExport" type="button">导出本地书目为 JSON（可手动导入）</button></div></dialog>
+  <dialog id="bookDialog" class="modal"><div id="bookDetails"></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js" defer></script><script src="https://cdn.jsdelivr.net/npm/epubjs@0.3.93/dist/epub.min.js" defer></script><script src="src/app.js" defer></script>
+</body></html>
